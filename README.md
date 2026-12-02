@@ -38,11 +38,44 @@ Use a new database for training. The example environment defaults to SQLite; [Ma
 | URL | Purpose |
 | --- | --- |
 | http://127.0.0.1:8000/tasks | Blade pages for managing tasks and assignments |
+| http://127.0.0.1:8000/posts | Blade pages for managing posts (legacy/server-rendered) |
 | http://127.0.0.1:8000/api/tasks | JSON API with filters and pagination |
+| http://127.0.0.1:8000/api/posts | Posts JSON API (public read, Sanctum auth for writes) |
 | http://127.0.0.1:8000/docs/api | Interactive API documentation (local environment) |
 | http://127.0.0.1:8000/docs/api.json | OpenAPI contract |
+| http://localhost:5173 | React + Vite frontend (`frontend/`) |
 
-This is an unauthenticated local teaching application. Keep the development server bound to localhost and use sample data.
+Tasks endpoints remain unauthenticated for the local training lessons. Posts API writes and user session endpoints use Laravel Sanctum Bearer tokens.
+
+## Posts API, Auth & React Frontend (`frontend/`)
+
+### Running the React frontend
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite dev server runs on `http://localhost:5173` and proxies `/api/*` requests to `http://127.0.0.1:8000`.
+
+### Demo Credentials (seeded by `php artisan migrate --seed` / `UserSeeder`)
+
+| Role | Email | Password | Permissions |
+| --- | --- | --- | --- |
+| `admin` | `admin@pmt.test` | `password123` | Create posts; edit/delete **all** posts |
+| `user` | `sara@pmt.test` | `password123` | Create posts; edit/delete **only own** posts |
+| `user` | `omar@pmt.test` | `password123` | Create posts; edit/delete **only own** posts |
+
+### Auth & Posts API Endpoints
+
+- `POST /api/auth/register` — Register a new user (`role` defaults to `user`) and return a Sanctum token
+- `POST /api/auth/login` — Authenticate and return a Sanctum Bearer token
+- `POST /api/auth/logout` — Revoke current Bearer token (`auth:sanctum`)
+- `GET /api/auth/me` — Fetch authenticated user (`auth:sanctum`)
+- `GET /api/posts`, `GET /api/posts/{post}` — Public post listing (with `search`, `category`, pagination) and detail
+- `POST /api/posts` — Create post owned by authenticated user (`auth:sanctum`)
+- `PUT|PATCH /api/posts/{post}`, `DELETE /api/posts/{post}` — Owner or `admin` only (`auth:sanctum` + `PostPolicy`)
 
 ## Project map
 

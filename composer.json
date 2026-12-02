@@ -5,8 +5,9 @@
     "license": "proprietary",
     "require": {
         "php": "^8.4.1",
+        "dedoc/scramble": "^0.13",
         "laravel/framework": "^13.0",
-        "dedoc/scramble": "^0.13"
+        "laravel/sanctum": "^4.5"
     },
     "require-dev": {
         "laravel/tinker": "^3.0",

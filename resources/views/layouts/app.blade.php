@@ -184,6 +184,34 @@
         .inline-form {
             display: inline;
         }
+
+        .badge-category {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .badge-author {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .post-body {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
     </style>
 </head>
 
@@ -193,6 +221,8 @@
         <div>
             <a href="/tasks">All Tasks</a>
             <a href="/tasks/create">+ New Task</a>
+            <a href="/posts">All Posts</a>
+            <a href="/posts/create">+ New Post</a>
             <a href="/api/tasks">JSON API</a>
             <a href="/docs/api">API Docs</a>
         </div>

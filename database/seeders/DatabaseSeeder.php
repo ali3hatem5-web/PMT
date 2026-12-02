@@ -11,6 +11,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call([
+            UserSeeder::class,
+            PostSeeder::class,
+        ]);
+
         // Refuse to mix fixtures with user data, including on a second run.
         if (Student::exists() || Category::exists() || Task::exists()) {
             $this->command?->warn('Seed skipped: training tables already contain data.');
